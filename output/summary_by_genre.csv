@@ -1,0 +1,6 @@
+,games_listed,games_with_count,median_reviews,median_rating_1to9,free_pct,median_price_paid,median_age_years,games_studied,reviews_n,negative_n,negative_pct,sentiment_mean,opportunity
+action,48,44,72663.5,8.0,25.0,34.26,1.79,8,1140,413,36.23,0.29,2.4
+adventure,48,43,54358.0,8.0,12.5,26.39,1.63,8,1146,324,28.27,0.37,0.4
+rpg,48,46,46840.0,8.0,22.92,29.99,2.93,8,1150,280,24.35,0.44,-0.6
+simulation,48,41,23670.0,8.0,10.42,19.99,1.63,8,1151,255,22.15,0.4,-2.57
+strategy,48,45,36153.0,8.0,22.92,32.0,3.08,8,1146,388,33.86,0.31,0.37

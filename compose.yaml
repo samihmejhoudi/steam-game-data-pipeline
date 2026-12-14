@@ -1,0 +1,49 @@
+services:
+  mongo:
+    image: mongo:9.0
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  chrome:
+    image: selenium/standalone-chrome:158.0-20261124
+    shm_size: 2gb
+    ports:
+      - "127.0.0.1:7900:7900"
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 5s
+      timeout: 30s
+      retries: 12
+
+  scraper:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+      - pip-cache:/root/.cache/pip
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: gamestudio
+      SELENIUM_URL: http://chrome:4444
+      HEADLESS: "false"
+      GENRES: "Action,RPG,Strategy,Simulation,Horror"
+      GAMES_PER_GENRE: "10"
+      REVIEWS_PER_GAME: "100"
+      TZ: Europe/Paris
+    command: sh -c "pip install --quiet --disable-pip-version-check --root-user-action=ignore -r requirements.txt && python main.py"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      chrome:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  pip-cache:

@@ -1,0 +1,65 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary output
+output_test/
+*.tmp
+
+# Large Docker exports
+*.tar
+*.tar.gz
+
+# Local database files
+data/db/
+
+# Submission archive
+gamestudio_submission.zip
+
+# Test datasets
+output_test/
+
+# Raw scraping captures and intermediate data
+output/*.html
+output/*.log
+output/*.jsonl
+output/games.json
+output/games_clean.json
+
+# Submission archive
+gamestudio_submission.zip
+
+# Temporary and test output
+output_test/
+output/*.html
+output/*.log
+
+# Raw scraped datasets (available in submission ZIP)
+output/*.json
+output/*.jsonl
+

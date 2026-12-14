@@ -1,0 +1,43 @@
+﻿services:
+  mongo:
+    image: mongo:9.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  chrome:
+    image: selenium/standalone-chrome:158.0-20261124
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 5s
+      timeout: 30s
+      retries: 12
+
+  scraper:
+    image: gamestudio:1.0
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: gamestudio
+      SELENIUM_URL: http://chrome:4444
+      HEADLESS: "true"
+      GENRES: "action,adventure,rpg,simulation,strategy"
+      PAGES_PER_GENRE: "4"
+      DEEP_PER_GENRE: "8"
+      REVIEWS_PER_GAME: "150"
+      MIN_ENGLISH_REVIEWS: "500"
+      TZ: Europe/Paris
+    volumes:
+      - ./output:/app/output
+    depends_on:
+      mongo:
+        condition: service_healthy
+      chrome:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
